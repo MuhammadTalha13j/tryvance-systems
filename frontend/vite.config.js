@@ -37,10 +37,6 @@ export default defineConfig(({ mode }) => {
   const siteUrl = env.VITE_SITE_URL || process.env.VITE_SITE_URL || ''
 
   return {
-    devtools: {
-      // Remove this `apply` property to enable devtools for build as well
-      apply: 'serve',
-    },
     plugins: [vue(), tailwindcss(), tryvanceSeoAssets(siteUrl)],
     resolve: {
       alias: {

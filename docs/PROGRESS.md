@@ -4,6 +4,8 @@
 - **Phase 0-6**: Completed & Approved
 - **Phase 7 & 8 (Technical SEO, A11y, API Validation, Deployment Config)**: Completed
 - **Phase 8A (Final Technical Corrections)**: Completed (Lighthouse audits pending separate execution)
+- **Frontend runtime**: Vue 3 + Vite restored as the active setup; ESLint and production build verified.
+- **Next.js cleanup**: Removed the unused Next.js app, config, and TypeScript setup; Vue lint and production build pass.
 
 ## Completed Work (Phase 8A)
 - **Data-Driven Sitemap & `robots.txt`**:
