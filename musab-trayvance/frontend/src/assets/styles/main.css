@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/manrope-latin.woff2") format("woff2");
+}
+
+@theme {
+  /* Brand Colors (Source of Truth) */
+  --color-brand-navy: #061326;
+  --color-brand-midnight: #0B1D35;
+  --color-brand-electric: #2563EB;
+  --color-brand-electric-hover: #1D4ED8;
+  --color-brand-cyan: #22D3EE;
+  --color-brand-white: #FFFFFF;
+  --color-brand-light-gray: #F5F7FA;
+  --color-brand-ink: #0F172A;
+  --color-brand-muted: #475569;
+  --color-brand-border: #E2E8F0;
+
+  /* Semantic Colors (Referencing Brand Tokens) */
+  --color-primary: var(--color-brand-electric);
+  --color-primary-hover: var(--color-brand-electric-hover);
+  --color-secondary: var(--color-brand-cyan);
+  --color-bg: var(--color-brand-white);
+  --color-surface: var(--color-brand-light-gray);
+  --color-bg-dark: var(--color-brand-navy);
+  --color-surface-dark: var(--color-brand-midnight);
+  --color-heading: var(--color-brand-ink);
+  --color-body: var(--color-brand-ink);
+  --color-muted: var(--color-brand-muted);
+  --color-border: var(--color-brand-border);
+  --color-border-dark: #1E293B;
+
+  /* Accessible Status Color Pairs (WCAG AA) */
+  --color-success: #15803D;
+  --color-success-bg: #F0FDF4;
+  --color-success-text: #166534;
+  --color-warning: #B45309;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-text: #92400E;
+  --color-error: #B91C1C;
+  --color-error-bg: #FEF2F2;
+  --color-error-text: #991B1B;
+
+  /* Font Families */
+  --font-heading: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Fluid Typography Scale */
+  --text-display: clamp(2.5rem, 4.5vw, 4.25rem);
+  --text-h1: clamp(2.125rem, 3.6vw, 3.25rem);
+  --text-h2: clamp(1.75rem, 2.8vw, 2.5rem);
+  --text-h3: clamp(1.375rem, 2vw, 1.75rem);
+  --text-h4: clamp(1.125rem, 1.4vw, 1.375rem);
+  --text-h5: 1.125rem;
+  --text-h6: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-label: 0.875rem;
+  --text-eyebrow: 0.75rem;
+  --text-caption: 0.75rem;
+
+  /* Container Widths */
+  --container-site: 80rem;
+  --container-narrow: 56rem;
+  --container-wide: 90rem;
+
+  /* Border Radius */
+  --radius-button: 0.5rem;
+  --radius-card: 0.75rem;
+
+  /* Restrained Shadows */
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-card-hover: 0 8px 24px -4px rgb(15 23 42 / 0.08);
+  --shadow-elevated: 0 14px 34px -8px rgb(6 19 38 / 0.14);
+
+  /* Transitions & Easing */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Section Spacing */
+  --spacing-section-sm: 4rem;
+  --spacing-section-lg: 6rem;
+
+  /* Header & Anchor Offset */
+  --header-height: 76px;
+  --header-scroll-offset: 84px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-body);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.drawer-fade-enter-active,
+.drawer-fade-leave-active {
+  transition: opacity 250ms var(--ease-standard);
+}
+
+.drawer-fade-enter-active .drawer-panel,
+.drawer-fade-leave-active .drawer-panel {
+  transition: transform 250ms var(--ease-standard);
+}
+
+.drawer-fade-enter-from,
+.drawer-fade-leave-to {
+  opacity: 0;
+}
+
+.drawer-fade-enter-from .drawer-panel,
+.drawer-fade-leave-to .drawer-panel {
+  transform: translateX(100%);
+}
+
+.service-panel-enter-active,
+.service-panel-leave-active {
+  transition: opacity 200ms var(--ease-standard), transform 200ms var(--ease-standard);
+}
+
+.service-panel-enter-from,
+.service-panel-leave-to {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+/* Enterprise Architectural Backdrops & Purposeful Entrance Motion */
+.bg-enterprise-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-enterprise-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(15 23 42 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hero-radial-glow {
+  background:
+    radial-gradient(640px circle at 82% 24%, rgb(34 211 238 / 0.12), transparent 62%),
+    radial-gradient(520px circle at 64% 68%, rgb(37 99 235 / 0.14), transparent 64%);
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroFadeUp 480ms var(--ease-standard) both;
+}
+
+.hero-enter-delay-1 {
+  animation: heroFadeUp 520ms var(--ease-standard) 90ms both;
+}
+
+.hero-enter-delay-2 {
+  animation: heroFadeUp 560ms var(--ease-standard) 180ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

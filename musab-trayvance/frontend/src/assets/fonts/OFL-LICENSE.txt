@@ -1,0 +1,7 @@
+SIL Open Font License (OFL) 1.1 Attribution
+
+This directory contains locally hosted WOFF2 font files for:
+1. Manrope (weights 600-800) - Copyright 2018 The Manrope Project Authors (https://github.com/sharanda/manrope).
+2. DM Sans (weights 400-600) - Copyright 2014-2023 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts).
+
+Both fonts are licensed under the SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL), and are permitted for self-hosting on commercial websites without restriction.
